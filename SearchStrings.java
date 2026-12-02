@@ -12,16 +12,22 @@ public class SearchStrings {
         String fileName = input.next(); // the file to search
 
         if (command.equals("search")) {
-            Scanner fileScanner = new Scanner(new File(fileName));
-            
-            while (fileScanner.hasNextLine()) {
-                String line = fileScanner.nextLine();
-                if (line.contains(pattern)) {
-                    System.out.println(line);
+            try{
+                Scanner fileScanner = new Scanner(new File(fileName));
+                
+                while (fileScanner.hasNextLine()) {
+                    String line = fileScanner.nextLine();
+                    if (line.contains(pattern)) {
+                        System.out.println(line);
+                    }
                 }
+
+                fileScanner.close();
+            } catch (FileNotFoundException e) {
+                System.out.print("Error reading file");
+                e.printStackTrace();
             }
             
-            fileScanner.close();
         }
         
         input.close();
